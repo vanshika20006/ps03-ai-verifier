@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import nltk
+from fastapi.middleware.cors import CORSMiddleware
 
 from verifier import (
     extract_sentences,
@@ -14,6 +15,13 @@ nltk.download("punkt")
 nltk.download("punkt_tab")
 
 app = FastAPI(title="AI Hallucination & Citation Verifier")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # hackathon-safe
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class TextInput(BaseModel):
     text: str
